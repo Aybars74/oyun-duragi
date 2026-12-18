@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}OyunDurağı — Ana Sayfa{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>OyunDurağı</h1>
+    <p class="subtitle">
+        Farklı oyun türlerini hızlıca keşfetmek, temel özelliklerini ve örnek yapımları tek yerde görmek isteyen oyuncular için hazırlanmış dinamik rehber.
+    </p>
+    <div class="stat-box">
+        <span class="stat-label">Veritabanındaki toplam oyun türü</span>
+        <span class="stat-number">{{ toplam }}</span>
+    </div>
+    <a href="{{ url_for('icerikler') }}" class="btn btn-primary">İçerikleri Keşfet</a>
+</section>
+
+<section class="intro-grid">
+    <div class="info-card">
+        <h2>Dinamik İçerik</h2>
+        <p>Tüm oyun türü kartları SQLite veritabanında tutulur ve Flask API üzerinden anlık olarak yüklenir.</p>
+    </div>
+    <div class="info-card">
+        <h2>Hızlı Arama</h2>
+        <p>Başlığa göre büyük/küçük harf duyarsız, yazdıkça çalışan filtreleme ile aradığın türü anında bul.</p>
+    </div>
+    <div class="info-card">
+        <h2>Yeni Tür Ekle</h2>
+        <p>Listede olmayan bir oyun türünü form üzerinden ekleyerek doğrudan veritabanına kaydedebilirsin.</p>
+    </div>
+</section>
+{% endblock %}

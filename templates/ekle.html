@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}OyunDurağı — Yeni İçerik Ekle{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Yeni Oyun Türü Ekle</h1>
+    <p>Aşağıdaki formu doldurarak veritabanına yeni bir oyun türü kartı kaydedebilirsin.</p>
+</section>
+
+<section class="form-container">
+    <form id="ekleForm" novalidate>
+        <div class="form-group">
+            <label for="baslik">Oyun Türü Başlığı <span class="required">*</span></label>
+            <input type="text" id="baslik" name="baslik" placeholder="Örn: Yarış Simülasyonu" required>
+        </div>
+
+        <div class="form-group">
+            <label for="aciklama">Açıklama <span class="required">*</span></label>
+            <textarea id="aciklama" name="aciklama" rows="4" placeholder="Bu oyun türünün temel özelliklerini kısaca yazın..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="bilgi">Örnek Oyunlar / Ek Bilgi</label>
+            <input type="text" id="bilgi" name="bilgi" placeholder="Örn: Örnekler: Forza Horizon 5, Assetto Corsa">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+
+    <p id="formMesaj" class="form-message hidden" role="alert"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

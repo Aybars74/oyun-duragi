@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OyunDurağı{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="logo">🎮 OyunDurağı</a>
+            <nav class="main-nav" aria-label="Ana menü">
+                <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Ana Sayfa</a>
+                <a href="{{ url_for('icerikler') }}" class="{% if request.endpoint == 'icerikler' %}active{% endif %}">İçerikler</a>
+                <a href="{{ url_for('ekle') }}" class="{% if request.endpoint == 'ekle' %}active{% endif %}">Ekle</a>
+                <a href="{{ url_for('hakkinda') }}" class="{% if request.endpoint == 'hakkinda' %}active{% endif %}">Hakkında</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 OyunDurağı — BPR201 İnternet Tabanlı Programlama Final Projesi</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
