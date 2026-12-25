@@ -51,3 +51,14 @@ Bu proje geliştirilirken planlama, veritabanı, backend, frontend ve hata ayık
 aramaKutusu.addEventListener("input", () => {
     filtreleVeGoster();
 });
+```
+Bu kod, İçerikler sayfasındaki arama kutusunu (`aramaKutusu`) dinler. Kullanıcı kutuya her harf yazdığında veya sildiğinde `"input"` olayı tetiklenir ve `filtreleVeGoster()` fonksiyonu otomatik olarak çağrılır. Böylece ayrıca bir "Ara" düğmesine basmaya gerek kalmadan, kullanıcı yazdıkça kartlar anlık olarak filtrelenir.
+
+### 2. Arama Filtreleme Koşulu Açıklaması (`static/script.js`)
+```javascript
+const aranan = aramaKutusu.value.trim().toLowerCase();
+const eslesenler = tumIcerikler.filter((item) =>
+    item.baslik.toLowerCase().includes(aranan)
+);
+```
+Burada önce arama kutusuna girilen metnin başındaki ve sonundaki boşluklar `trim()` ile temizlenir, ardından `toLowerCase()` ile tüm harfler küçük harfe çevrilir. `filter()` koşulunda ise her bir kartın başlığı (`item.baslik`) da küçük harfe çevrilerek `includes(aranan)` ile içinde aranan ifadenin geçip geçmediği kontrol edilir. Bu sayede arama yalnızca başlıklar üzerinde yapılır; büyük/küçük harf farkı ve kenardaki boşluklar sonucu etkilemez. Kutu boş olduğunda veya yalnızca boşluk yazıldığında `aranan` boş metin (`""`) olacağı için tüm kartlar eşleşir ve listelenir.
