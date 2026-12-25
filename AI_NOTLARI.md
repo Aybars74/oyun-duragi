@@ -51,9 +51,3 @@ Bu proje geliştirilirken planlama, veritabanı, backend, frontend ve hata ayık
 aramaKutusu.addEventListener("input", () => {
     filtreleVeGoster();
 });
-### 2. Arama Filtreleme Koşulu Açıklaması (`static/script.js`)
-```javascript
-const aranan = aramaKutusu.value.trim().toLowerCase();
-const eslesenler = tumIcerikler.filter((item) =>
-    item.baslik.toLowerCase().includes(aranan)
-);
