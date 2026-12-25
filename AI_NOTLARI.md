@@ -40,4 +40,20 @@ Bu proje geliştirilirken planlama, veritabanı, backend, frontend ve hata ayık
 - **Tarih:** 18.12.2026
 - **Araç:** Gemini
 - **Amaç:** `TemplateNotFound` ve `MIME type ('text/html')` hatalarını çözmek.
-- **Prompt (Tam Metin):**
+- **Prompt (Tam Metin):** "Terminalde TemplateNotFound: index.html hatası alıyorum ve tarayıcı konsolunda CSS dosyası için MIME type ('text/html') hatası görünüyor. Nasıl çözerim?"
+- **Yanıt Özeti:** Flask'ın `templates/` ve `static/` klasörlerini `app.py` ile aynı dizinde aradığı açıklandı; dosya yolları kontrol edilip eksik `static/` dosyaları doğru konuma yerleştirildi ve HTML şablonlarındaki `url_for('static', ...)` bağlantıları doğrulandı.
+- **Karar ve Gerekçe:** Kabul edildi; sayfa ve stiller sorunsuz yüklendi, tarayıcı konsolundaki hatalar tamamen giderildi.
+
+## Kod Açıklamaları
+
+### 1. Event Listener Açıklaması (`static/script.js`)
+```javascript
+aramaKutusu.addEventListener("input", () => {
+    filtreleVeGoster();
+});
+### 2. Arama Filtreleme Koşulu Açıklaması (`static/script.js`)
+```javascript
+const aranan = aramaKutusu.value.trim().toLowerCase();
+const eslesenler = tumIcerikler.filter((item) =>
+    item.baslik.toLowerCase().includes(aranan)
+);
